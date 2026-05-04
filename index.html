@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha’s English Class: Conditional Sentences</title>
+    <!-- Tailwind CSS for Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for PDF Graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- html2pdf for PDF Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        darkbg: '#0F172A',     // Slate 900
+                        panel: '#1E293B',      // Slate 800
+                        primary: '#38BDF8',    // Sky 400 (Neon Cyan)
+                        secondary: '#818CF8',  // Indigo 400 (Neon Purple)
+                        accent: '#10B981',     // Emerald 500
+                        danger: '#EF4444',     // Red 500
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0F172A;
+            color: #E2E8F0;
+        }
+        /* Dark Calendar Icon */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(0) sepia(1) saturate(100) hue-rotate(200deg) brightness(0.2) contrast(1.5);
+            cursor: pointer;
+        }
+        input[type="date"], input[type="text"], textarea {
+            background-color: #334155;
+            border: 1px solid #475569;
+            color: #F8FAFC;
+        }
+        input[type="date"]:focus, input[type="text"]:focus, textarea:focus, .cloze-input:focus {
+            outline: none;
+            border-color: #38BDF8;
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
+        }
+        .cloze-input {
+            background-color: #334155;
+            border: 1px solid #475569;
+            color: #38BDF8;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin: 0 4px;
+            width: 140px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .cloze-input.correct {
+            border-color: #10B981;
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #10B981;
+        }
+        .cloze-input.incorrect {
+            border-color: #EF4444;
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #EF4444;
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-primary selection:text-darkbg pb-12">
+
+    <!-- Header Section -->
+    <header class="bg-panel border-b border-secondary shadow-[0_0_15px_rgba(129,140,248,0.3)] sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <h1 class="text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
+                Mr. Rocha’s English Class
+            </h1>
+            <h2 class="text-lg font-medium text-slate-300">Conditional Sentences</h2>
+        </div>
+        
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-700 h-2">
+            <div id="progress-bar" class="bg-gradient-to-r from-primary to-secondary h-2 transition-all duration-500 ease-in-out" style="width: 16.66%;"></div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 mt-8">
+        
+        <!-- User Info Form -->
+        <div class="bg-panel p-6 rounded-xl shadow-lg border border-slate-700 mb-8">
+            <p class="text-slate-400 mb-4 text-sm uppercase tracking-wide font-semibold">Student Information</p>
+            <div class="flex flex-col sm:flex-row gap-6">
+                <div class="flex-1">
+                    <label class="block text-sm font-medium mb-2 text-primary">Full Name</label>
+                    <input type="text" id="student-name" class="w-full p-3 rounded-lg transition-colors text-slate-900 bg-slate-100" style="background-color: #E2E8F0; color: #0F172A;" placeholder="Type your name here...">
+                </div>
+                <div class="flex-1">
+                    <label class="block text-sm font-medium mb-2 text-primary">Date</label>
+                    <input type="date" id="student-date" class="w-full p-3 rounded-lg transition-colors text-slate-900 bg-slate-100 dark-icon" style="background-color: #E2E8F0; color: #0F172A;">
+                </div>
+            </div>
+        </div>
+
+        <!-- ACTIVITY 1: Theory and Video -->
+        <section id="activity-1" class="activity-section">
+            <div class="bg-panel p-6 rounded-xl shadow-lg border border-slate-700">
+                <h3 class="text-2xl font-bold text-primary mb-4 flex items-center">
+                    <span class="bg-primary text-darkbg w-8 h-8 rounded-full flex items-center justify-center mr-3 text-lg">1</span>
+                    Introduction & Theory
+                </h3>
+                
+                <div class="mb-6 rounded-lg overflow-hidden border border-slate-600">
+                    <video controls class="w-full h-auto aspect-video bg-black">
+                        <source src="video1.mp4" type="video/mp4">
+                        Your browser does not support the video tag. Please ensure video1.mp4 is in the same folder.
+                    </video>
+                </div>
+
+                <div class="mb-6">
+                    <button onclick="toggleTranscript()" class="bg-slate-700 hover:bg-slate-600 text-white py-2 px-4 rounded transition-colors w-full sm:w-auto font-medium shadow-md">
+                        Show / Hide Transcript
+                    </button>
+                    <div id="transcript-content" class="hidden mt-4 p-4 bg-slate-800 rounded text-sm text-slate-300 leading-relaxed border-l-4 border-secondary max-h-96 overflow-y-auto">
+                        <p>Hey there, I'm Emma from mmmEnglish. I've got a grammar lesson for you today and I'm really excited to be sharing it with you because it's one that you've been asking for quite a while. We're talking about conditional sentences in English. I'm going to go over the basic structure and the meaning of all conditional sentences in English. If you've studied these sentences before, then this video is going to be awesome revision for you. But if you're not so familiar with conditional sentences, then it's going to be an excellent introduction. So let's get started!</p>
+                        <br>
+                        <p>Sometimes it feels like English grammar can be pretty loose. Like, yeah, there's some rules, but sometimes they don't apply. Sometimes there's exceptions. I get it. I've got to teach it. But there are some grammatical structures in English that follow really clear rules and the structure of conditional sentences is nice and clear which makes it easier for you to feel confident about the way that you express your thoughts and your ideas when you speak.</p>
+                        <br>
+                        <p>We use conditional sentences to explain what actually happens, what could happen, so a possible and likely outcome in the future. We talk about what we wish would happen through imagining a different outcome for our present situation and what might have happened. So thinking about a different outcome that happened in the past.</p>
+                        <br>
+                        <p>Now there are four types of conditional sentences. They're all really similar but they're not the same. If I get sick, I go to the doctor. If I get sick, I will go to the doctor. If I got sick, I would go to the doctor. If I had been sick, I would have gone to the doctor.</p>
+                        <br>
+                        <p>So let's talk about what is the same or what's similar about all of these sentences. They all use two causes. There are two parts to each sentence separated by a comma. and they all use the conjunction 'if'. Just a little reminder that we use conjunctions in English to join two ideas together in one sentence. I ate an apple and two desserts. I like it but I don't want it. I'll do it if you drive me to the cinema later. So all of these words are really, really tiny grammatical words but they have an important function. They're connecting two ideas together. And conditional sentences all use 'if' to join two ideas together.</p>
+                        <br>
+                        <p>In all conditional sentences, we have an 'if' clause and a result clause. So the 'if' clause is the event or the situation that must happen in order for the other thing to happen. So the result can only happen if the 'if' clause occurs and that is why it's called a conditional sentence. A condition is something that you have to do or a situation that needs to exist in order for something else to happen. You can't get this without squeezing this. There is a really important relationship between these two things. One relies on the other.</p>
+                        <br>
+                        <p>Now these sentences, they're all quite similar but there are some really clear differences as well. I mean, check out the verbs. This is where the main difference between these conditional sentences are. It's all in the verbs. You can see it, right? And the meaning is different too. We use each type of sentence in a different situation.</p>
+                        <br>
+                        <p>If you haven't already noticed, we have the zero conditional, the first conditional, the second conditional, the third conditional. And I'm going to go through each type of conditional sentence now, one by one. So let's get started with the zero conditional. And I recommend that you take some notes as we go through all of these examples. The zero conditional is called the factual conditional. If I get sick, I go to the doctor. And it's one of the easiest to remember because both clauses are in the present simple tense. We have the 'if' clause with the present simple and then the present simple in the main result clause as well. So if this happens, then this is what happens. We use the zero conditional to talk about habits, facts and truths. You can't argue about these things, right? With these things, we're not talking about possibility, it's fact. If you put ice in your drink, it melts. See? It's really simple. So I want you to practise by finishing this sentence for me. I want you to write your sentence in the comments so that I can check it. If I eat... Remember, present simple, present simple.</p>
+                        <br>
+                        <p>Then we have the first conditional, which we use to talk about possible and likely future outcomes. If I get sick, I will go to the doctor. So it's possible that in the future, I'll get sick and if that occurs, I will probably go to the doctor. So we use 'if' with the present simple and 'will' with our verb infinitive. If it's hot tomorrow, I'll go for a swim at the beach. Now, am I sure that it will be hot tomorrow? No. But it is summertime here in Australia and if it is hot, it's highly likely that I will go for a swim. If you join the Lingoda Language Sprint, you'll get lots of English speaking practice. So now it's your turn to finish a sentence. Hmm. If we leave now, complete that sentence in the comments below and feel free to also pause the video at any time and write your own conditional sentences down there for me to check.</p>
+                        <br>
+                        <p>Now we have the second conditional and we use it when we want to imagine that the present situation is different. So if I got sick, I would go to the doctor. This is a hypothetical situation, right? It's not real. Do I look sick? I'm not sick. I'm imagining that the present situation is different for some reason. I'm imagining that I'm sick. Now, if that were true, I would go to the doctor. Now, am I really going to the doctor? Because I'm not actually sick. It's an unreal situation. But to express this in English, we use 'if' with the past simple and then 'would' and the verb infinitive in the result clause. So we use the modal verb 'would' to show that we're imagining the result. Don't forget that in English, all verbs that follow modal verbs are in the infinitive form. If I had more money, I would buy a boat. Now it's really common and natural to use contractions in conditional sentences. I would definitely say, when I'm speaking naturally, if I had more money, I'd buy a boat. I'd, he'd, you'd, they'd. This pronunciation is much more common in spoken English.</p>
+                        <br>
+                        <p>Okay, so now it's your turn to finish this sentence. If I finished work earlier, Finish that sentence in the comments. There are lots of different uses for the second conditional. We use it to give advice, to give reasons why we can't do something and generally just imagine that life is different. So I'm definitely going to have to go through all of those different uses in detail in another video very soon.</p>
+                        <br>
+                        <p>And the third conditional is the past unreal conditional. If I had been sick, I would have gone to the doctor. We use this structure to imagine a different past, different to the one that actually happened, right? We use 'if' with the past perfect and 'would have' with the past participle. Just to be clear, the 'if' clause did not actually happen but I'm imagining the result if the past was different. So in this situation, was I really sick? I'm not talking about what actually happened. I'm talking about what could have happened in the past, but didn't. And what I would have done if that had happened. Can you think of a time when this grammar structure would actually be useful? When you regret something in the past? Something that happened in the past and you wished that that result was different. If we had looked at the weather report, we would have stayed home. If I had known you were visiting, I would have made time to see you. Okay, it's your turn now. If I had... Remember the structure! Let's do it! Pause the video if you need to so that you can write your sentence in the comments below.</p>
+                        <br>
+                        <p>So that was an overview of conditional sentences in English. Now with all of this in mind, it is possible to use mixed conditional sentences too but I think that's a lesson for another day. This lesson was a summary or an overview of the different types of conditional sentences. So if you want me to explain any of them in more detail, to give you lots of different examples and to share some practice activities with you, then let me know. Whichever conditional sentence has the most requests. will be the one that I make first. So make sure you put in your request down in the comments below. I'll make sure that I link to that lesson right here once it's finished but for now, check out either of these two lessons and make sure you're subscribed so you know when the next lesson's coming. I'll see you soon!</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-slate-800 p-6 rounded-lg border border-primary border-opacity-30">
+                    <h4 class="text-xl font-bold text-white mb-4">The Theory: The Four Conditionals</h4>
+                    <ul class="space-y-4 text-slate-300">
+                        <li><strong class="text-primary">Zero Conditional (General Truths)</strong><br>
+                        "If you heat ice, it melts."<br>
+                        Used for facts, scientific laws, or things that are always true.</li>
+                        
+                        <li><strong class="text-primary">First Conditional (Real Possibilities)</strong><br>
+                        "If it rains tomorrow, I will stay at home."<br>
+                        Used for a specific future situation that is likely to happen.</li>
+                        
+                        <li><strong class="text-primary">Second Conditional (Hypothetical Situations)</strong><br>
+                        "If I won the lottery, I would travel the world."<br>
+                        Used for imagined or highly unlikely scenarios in the present or future.</li>
+                        
+                        <li><strong class="text-primary">Third Conditional (Past Regrets/Imagined Pasts)</strong><br>
+                        "If I had studied harder, I would have passed the exam."<br>
+                        Used for situations that did not happen in the past and their imagined outcomes.</li>
+                    </ul>
+
+                    <h4 class="text-xl font-bold text-white mt-8 mb-4">Quick Comparison Table</h4>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-700 text-white">
+                                    <th class="p-3 border border-slate-600">Conditional</th>
+                                    <th class="p-3 border border-slate-600">If-Clause (Condition)</th>
+                                    <th class="p-3 border border-slate-600">Main Clause (Result)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-slate-300">
+                                <tr class="bg-slate-800">
+                                    <td class="p-3 border border-slate-600 font-semibold">Zero</td>
+                                    <td class="p-3 border border-slate-600">Present Simple</td>
+                                    <td class="p-3 border border-slate-600">Present Simple</td>
+                                </tr>
+                                <tr class="bg-slate-900">
+                                    <td class="p-3 border border-slate-600 font-semibold">First</td>
+                                    <td class="p-3 border border-slate-600">Present Simple</td>
+                                    <td class="p-3 border border-slate-600">Will + Base Verb</td>
+                                </tr>
+                                <tr class="bg-slate-800">
+                                    <td class="p-3 border border-slate-600 font-semibold">Second</td>
+                                    <td class="p-3 border border-slate-600">Past Simple</td>
+                                    <td class="p-3 border border-slate-600">Would + Base Verb</td>
+                                </tr>
+                                <tr class="bg-slate-900">
+                                    <td class="p-3 border border-slate-600 font-semibold">Third</td>
+                                    <td class="p-3 border border-slate-600">Past Perfect</td>
+                                    <td class="p-3 border border-slate-600">Would have + Past Participle</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACTIVITY 2: First Conditional -->
+        <section id="activity-2" class="activity-section hidden">
+            <div class="bg-panel p-6 rounded-xl shadow-lg border border-slate-700">
+                <h3 class="text-2xl font-bold text-primary mb-2 flex items-center">
+                    <span class="bg-primary text-darkbg w-8 h-8 rounded-full flex items-center justify-center mr-3 text-lg">2</span>
+                    First Conditional
+                </h3>
+                <p class="text-slate-400 mb-6">Complete the sentences using the first conditional. Use contractions where natural.<br>
+                <span class="text-white font-medium">Example:</span> If she (practice) <span class="text-primary font-bold">practices</span> every day, she (win) <span class="text-primary font-bold">will win</span> the tournament.</p>
+                
+                <div id="act2-container" class="space-y-4 text-lg"></div>
+                
+                <div class="mt-8 flex justify-between items-center bg-slate-800 p-4 rounded border border-slate-600">
+                    <button onclick="checkAnswers(2)" id="btn-check-2" class="bg-secondary hover:bg-indigo-500 text-white font-bold py-2 px-6 rounded transition shadow-[0_0_10px_rgba(129,140,248,0.5)]">Check Answers</button>
+                    <span id="score-2" class="text-xl font-bold text-accent hidden">Score: 0/15</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACTIVITY 3: Second Conditional -->
+        <section id="activity-3" class="activity-section hidden">
+            <div class="bg-panel p-6 rounded-xl shadow-lg border border-slate-700">
+                <h3 class="text-2xl font-bold text-primary mb-2 flex items-center">
+                    <span class="bg-primary text-darkbg w-8 h-8 rounded-full flex items-center justify-center mr-3 text-lg">3</span>
+                    Second Conditional
+                </h3>
+                <p class="text-slate-400 mb-6">Complete the sentences using the second conditional. (Use 'were' for 'I/he/she/it' as the verb to be).<br>
+                <span class="text-white font-medium">Example:</span> If I (have) <span class="text-primary font-bold">had</span> more time, I (learn) <span class="text-primary font-bold">would learn</span> the guitar.</p>
+                
+                <div id="act3-container" class="space-y-4 text-lg"></div>
+
+                <div class="mt-8 flex justify-between items-center bg-slate-800 p-4 rounded border border-slate-600">
+                    <button onclick="checkAnswers(3)" id="btn-check-3" class="bg-secondary hover:bg-indigo-500 text-white font-bold py-2 px-6 rounded transition shadow-[0_0_10px_rgba(129,140,248,0.5)]">Check Answers</button>
+                    <span id="score-3" class="text-xl font-bold text-accent hidden">Score: 0/15</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACTIVITY 4: Third Conditional -->
+        <section id="activity-4" class="activity-section hidden">
+            <div class="bg-panel p-6 rounded-xl shadow-lg border border-slate-700">
+                <h3 class="text-2xl font-bold text-primary mb-2 flex items-center">
+                    <span class="bg-primary text-darkbg w-8 h-8 rounded-full flex items-center justify-center mr-3 text-lg">4</span>
+                    Third Conditional
+                </h3>
+                <p class="text-slate-400 mb-6">Complete the sentences using the third conditional.<br>
+                <span class="text-white font-medium">Example:</span> If they (book) <span class="text-primary font-bold">had booked</span> earlier, they (get) <span class="text-primary font-bold">would have gotten</span> a better hotel.</p>
+                
+                <div id="act4-container" class="space-y-4 text-lg"></div>
+
+                <div class="mt-8 flex justify-between items-center bg-slate-800 p-4 rounded border border-slate-600">
+                    <button onclick="checkAnswers(4)" id="btn-check-4" class="bg-secondary hover:bg-indigo-500 text-white font-bold py-2 px-6 rounded transition shadow-[0_0_10px_rgba(129,140,248,0.5)]">Check Answers</button>
+                    <span id="score-4" class="text-xl font-bold text-accent hidden">Score: 0/15</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACTIVITY 5: Reflection -->
+        <section id="activity-5" class="activity-section hidden">
+            <div class="bg-panel p-6 rounded-xl shadow-lg border border-slate-700">
+                <h3 class="text-2xl font-bold text-primary mb-4 flex items-center">
+                    <span class="bg-primary text-darkbg w-8 h-8 rounded-full flex items-center justify-center mr-3 text-lg">5</span>
+                    Reflection
+                </h3>
+                <p class="text-slate-300 mb-4">Take a moment to reflect on what you learned today about Conditional Sentences. Write a brief paragraph explaining the differences in your own words. (This part is not graded but will be sent to your teacher).</p>
+                <textarea id="reflection-text" rows="6" class="w-full p-4 rounded-lg resize-none mb-6" placeholder="I learned that the zero conditional is for facts, the first is for..."></textarea>
+            </div>
+        </section>
+
+        <!-- RESULTS SECTION -->
+        <section id="activity-results" class="activity-section hidden">
+            <div class="bg-panel p-6 rounded-xl shadow-lg border border-primary">
+                <h3 class="text-3xl font-bold text-center text-primary mb-2">Worksheet Completed!</h3>
+                <p id="results-feedback" class="text-center text-xl text-slate-300 mb-8"></p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                    <div class="bg-slate-800 p-6 rounded border border-slate-600 flex flex-col justify-center items-center">
+                        <h4 class="text-lg font-semibold text-slate-400 mb-4 uppercase tracking-wide">Final Score</h4>
+                        <div class="text-6xl font-bold text-accent" id="total-score-display">0%</div>
+                    </div>
+                    <div class="bg-white p-4 rounded border border-slate-600 h-64">
+                        <canvas id="resultsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="text-center bg-slate-800 p-6 rounded border border-secondary">
+                    <p class="text-lg mb-4">Click below to generate your official PDF. <br><strong class="text-primary">Send PDF results by WhatsApp to Mr. Rocha to get credit: 33-3497-1997.</strong></p>
+                    <button onclick="generatePDF()" class="bg-gradient-to-r from-primary to-secondary hover:from-sky-300 hover:to-indigo-300 text-darkbg font-bold py-3 px-8 rounded-full text-lg shadow-[0_0_20px_rgba(56,189,248,0.6)] transition-all transform hover:scale-105">
+                        Generate & Download PDF
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Controls -->
+        <div id="nav-controls" class="mt-8 flex justify-between">
+            <button onclick="prevSection()" id="btn-prev" class="hidden bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-8 rounded-full transition shadow-md">
+                &larr; Previous Activity
+            </button>
+            <div class="flex-grow"></div>
+            <button onclick="nextSection()" id="btn-next" class="bg-primary hover:bg-sky-300 text-darkbg font-bold py-3 px-8 rounded-full transition shadow-[0_0_15px_rgba(56,189,248,0.4)]">
+                Next Activity &rarr;
+            </button>
+            <button onclick="submitWorksheet()" id="btn-submit" class="hidden bg-accent hover:bg-emerald-400 text-darkbg font-bold py-3 px-8 rounded-full transition shadow-[0_0_15px_rgba(16,185,129,0.4)]">
+                Submit Worksheet
+            </button>
+        </div>
+
+    </main>
+
+    <!-- HIDDEN PDF CONTAINER (Positioned completely off-screen so Chart.js has physical dimensions to draw on) -->
+    <div id="pdf-container" style="display: none; position: absolute; left: -9999px; top: 0; width: 800px; z-index: -100;">
+        <div id="pdf-content" style="background: white; color: black; padding: 40px; font-family: Arial, sans-serif;">
+            <div style="text-align: center; margin-bottom: 20px; border-bottom: 2px solid #38BDF8; padding-bottom: 10px;">
+                <h1 style="color: #0F172A; margin: 0; font-size: 24px;">Mr. Rocha’s English Class</h1>
+                <h2 style="color: #475569; margin: 5px 0 15px 0; font-size: 18px;">Conditional Sentences Results</h2>
+                <div style="background-color: #E0F2FE; color: #0284C7; padding: 10px; border-radius: 5px; font-weight: bold; font-size: 14px;">
+                    Send PDF results by WhatsApp to Mr. Rocha to get credit: 33-3497-1997.
+                </div>
+            </div>
+            
+            <table style="width: 100%; margin-bottom: 20px; font-size: 14px;">
+                <tr>
+                    <td style="width: 50%;"><strong>Student Name:</strong> <span id="pdf-name"></span></td>
+                    <td style="width: 50%; text-align: right;"><strong>Date:</strong> <span id="pdf-date"></span></td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="padding-top: 10px;"><strong>Overall Score:</strong> <span id="pdf-total-score" style="color: #10B981; font-weight: bold; font-size: 16px;"></span></td>
+                </tr>
+            </table>
+
+            <div style="width: 400px; height: 250px; margin: 0 auto 30px auto;">
+                <canvas id="pdfChart"></canvas>
+            </div>
+
+            <div id="pdf-answers-breakdown">
+                <!-- Dynamically populated -->
+            </div>
+
+            <div style="margin-top: 30px; page-break-inside: avoid;">
+                <h3 style="color: #0F172A; border-bottom: 1px solid #CBD5E1; padding-bottom: 5px;">Student Reflection</h3>
+                <p id="pdf-reflection" style="font-style: italic; color: #334155; line-height: 1.5; font-size: 14px; background: #F8FAFC; padding: 10px; border-left: 4px solid #818CF8;"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Structure for Cloze Exercises
+        // Format: Text with {correctAnswer1|correctAnswer2}
+        const activitiesData = {
+            2: [
+                "1. If he (join) {joins} the club, he (play) {will play|'ll play} sports every weekend.",
+                "2. We (go) {will go|'ll go} to the rock concert if we (find) {find} cheap tickets.",
+                "3. If you (watch) {watch} that sci-fi movie, you (love) {will love|'ll love} the special effects.",
+                "4. I (take) {will take|'ll take} lots of photos if I (travel) {travel} to Japan this summer.",
+                "5. If she (start) {starts} painting, she (enjoy) {will enjoy|'ll enjoy} her new hobby.",
+                "6. The team (lose) {will lose|'ll lose} the match if they (not defend) {do not defend|don't defend} well.",
+                "7. If I (buy) {buy} the new album, I (listen) {will listen|'ll listen} to it all night.",
+                "8. We (stay) {will stay|'ll stay} at a nice resort if we (go) {go} to Hawaii.",
+                "9. If the weather (be) {is} good, they (hike) {will hike|'ll hike} up the mountain.",
+                "10. You (not pass) {will not pass|won't pass} the audition if you (not rehearse) {do not rehearse|don't rehearse}.",
+                "11. If she (book) {books} the flight today, she (save) {will save|'ll save} money.",
+                "12. I (play) {will play|'ll play} video games with you if I (finish) {finish} my homework.",
+                "13. If the director (release) {releases} a sequel, everyone (watch) {will watch|'ll watch} it.",
+                "14. They (have) {will have|'ll have} a great vacation if they (pack) {pack} everything they need.",
+                "15. If you (collect) {collect} stamps, your collection (grow) {will grow|'ll grow} quickly."
+            ],
+            3: [
+                "1. If I (be) {were|was} a professional athlete, I (train) {would train|'d train} five hours a day.",
+                "2. We (travel) {would travel|'d travel} to Europe if we (have) {had} more money.",
+                "3. If he (can play) {could play} the piano, he (join) {would join|'d join} the jazz band.",
+                "4. I (buy) {would buy|'d buy} a house on the beach if I (win) {won} the lottery.",
+                "5. If the movie (be) {were|was} shorter, it (be) {would be|'d be} much better.",
+                "6. She (not watch) {would not watch|wouldn't watch} so much TV if she (have) {had} a hobby.",
+                "7. If you (practice) {practiced} more, you (be) {would be|'d be} a great guitarist.",
+                "8. They (go) {would go|'d go} skiing if they (live) {lived} near the snowy mountains.",
+                "9. If I (meet) {met} my favorite actor, I (ask) {would ask|'d ask} for an autograph.",
+                "10. You (feel) {would feel|'d feel} healthier if you (play) {played} more sports.",
+                "11. If we (take) {took} a long vacation, we (relax) {would relax|'d relax} completely.",
+                "12. I (read) {would read|'d read} more books if I (have) {had} more free time.",
+                "13. If she (know) {knew} how to swim, she (try) {would try|'d try} surfing.",
+                "14. He (attend) {would attend|'d attend} the film festival if he (get) {got} an invitation.",
+                "15. If I (not like) {did not like|didn't like} music, I (not go) {would not go|wouldn't go} to concerts."
+            ],
+            4: [
+                "1. If they (train) {had trained|'d trained} harder, they (win) {would have won|'d have won} the championship.",
+                "2. I (go) {would have gone|'d have gone} to the concert if I (know) {had known|'d known} about it earlier.",
+                "3. If she (book) {had booked|'d booked} the tickets, we (see) {would have seen|'d have seen} the movie.",
+                "4. We (visit) {would have visited|'d have visited} the museum if it (not be) {had not been|hadn't been} closed.",
+                "5. If he (learn) {had learned|had learnt} to play chess, he (enjoy) {would have enjoyed} the club.",
+                "6. You (enjoy) {would have enjoyed} the vacation if you (go) {had gone|'d gone} with us.",
+                "7. If I (bring) {had brought|'d brought} my camera, I (take) {would have taken} pictures of the match.",
+                "8. The band (play) {would have played} an encore if the crowd (cheer) {had cheered} louder.",
+                "9. If the weather (be) {had been|'d been} better, they (hike) {would have hiked} the trail.",
+                "10. She (get) {would have gotten|would have got} the role if she (memorize) {had memorized} her lines.",
+                "11. If we (arrive) {had arrived|'d arrived} on time, we (not miss) {would not have missed|wouldn't have missed} the kickoff.",
+                "12. I (buy) {would have bought} that guitar if it (be) {had been|'d been} cheaper.",
+                "13. If they (read) {had read|'d read} the reviews, they (not watch) {would not have watched|wouldn't have watched} that film.",
+                "14. He (have) {would have had} a great time if he (try) {had tried|'d tried} snorkeling.",
+                "15. If you (ask) {had asked|'d asked} me, I (recommend) {would have recommended} a good book."
+            ]
+        };
+
+        let currentSection = 1;
+        const totalSections = 6; // 1-5 activities, 6 is results
+        const scores = { 2: {correct: 0, total: 30, checked: false}, 3: {correct: 0, total: 30, checked: false}, 4: {correct: 0, total: 30, checked: false} };
+
+        // Initialize App
+        window.onload = () => {
+            renderCloze(2, 'act2-container');
+            renderCloze(3, 'act3-container');
+            renderCloze(4, 'act4-container');
+            updateUI();
+        };
+
+        // Render sentences into HTML
+        function renderCloze(activityId, containerId) {
+            const container = document.getElementById(containerId);
+            let html = '';
+            
+            activitiesData[activityId].forEach((q, index) => {
+                const parts = q.split(/\{([^}]+)\}/g);
+                let sentenceHtml = `<div class="mb-3 leading-loose" id="q-${activityId}-${index}">`;
+                
+                parts.forEach((part, i) => {
+                    if (i % 2 === 0) {
+                        sentenceHtml += `<span>${part}</span>`;
+                    } else {
+                        // It's an answer part. Store answers in dataset
+                        sentenceHtml += `<input type="text" class="cloze-input act-${activityId}-input" data-answers="${part}" data-qindex="${index}">`;
+                    }
+                });
+                sentenceHtml += `</div>`;
+                html += sentenceHtml;
+            });
+            container.innerHTML = html;
+        }
+
+        function toggleTranscript() {
+            const t = document.getElementById('transcript-content');
+            t.classList.toggle('hidden');
+        }
+
+        // Navigation
+        function updateUI() {
+            // Hide all sections
+            document.querySelectorAll('.activity-section').forEach(s => s.classList.add('hidden'));
+            
+            // Show current section
+            if(currentSection === 6) {
+                document.getElementById('activity-results').classList.remove('hidden');
+            } else {
+                document.getElementById(`activity-${currentSection}`).classList.remove('hidden');
+            }
+
+            // Update Progress Bar
+            const progress = (currentSection / totalSections) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+
+            // Buttons logic
+            document.getElementById('btn-prev').classList.toggle('hidden', currentSection === 1 || currentSection === 6);
+            
+            if (currentSection === 5) {
+                document.getElementById('btn-next').classList.add('hidden');
+                document.getElementById('btn-submit').classList.remove('hidden');
+            } else if (currentSection === 6) {
+                document.getElementById('btn-next').classList.add('hidden');
+                document.getElementById('btn-submit').classList.add('hidden');
+                document.getElementById('nav-controls').classList.add('hidden'); // Hide all nav in results
+            } else {
+                document.getElementById('btn-next').classList.remove('hidden');
+                document.getElementById('btn-submit').classList.add('hidden');
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function nextSection() {
+            if (currentSection < totalSections) currentSection++;
+            updateUI();
+        }
+
+        function prevSection() {
+            if (currentSection > 1) currentSection--;
+            updateUI();
+        }
+
+        // Check Answers for a specific activity
+        function checkAnswers(activityId) {
+            if (scores[activityId].checked) return; // Prevent double checking
+            
+            const inputs = document.querySelectorAll(`.act-${activityId}-input`);
+            let correctCount = 0;
+            
+            inputs.forEach(input => {
+                const userVal = input.value.trim().toLowerCase();
+                const possibleAnswers = input.dataset.answers.split('|').map(a => a.trim().toLowerCase());
+                
+                input.disabled = true; // Lock answer
+                
+                if (userVal !== "" && possibleAnswers.includes(userVal)) {
+                    input.classList.add('correct');
+                    correctCount++;
+                } else {
+                    input.classList.add('incorrect');
+                    // Show correct answer as placeholder if empty instead of setting the value
+                    if(userVal === "") {
+                        input.placeholder = possibleAnswers[0];
+                    }
+                }
+            });
+
+            scores[activityId].correct = correctCount;
+            scores[activityId].checked = true;
+            
+            const btn = document.getElementById(`btn-check-${activityId}`);
+            btn.innerText = "Answers Locked";
+            btn.classList.replace('bg-secondary', 'bg-slate-600');
+            btn.classList.replace('hover:bg-indigo-500', 'hover:bg-slate-600');
+            btn.disabled = true;
+
+            const scoreDisplay = document.getElementById(`score-${activityId}`);
+            scoreDisplay.innerText = `Score: ${correctCount} / 30 blanks`;
+            scoreDisplay.classList.remove('hidden');
+        }
+
+        // Submit entire worksheet
+        function submitWorksheet() {
+            // Force check any unchecked sections
+            [2, 3, 4].forEach(id => {
+                if (!scores[id].checked) checkAnswers(id);
+            });
+
+            currentSection = 6;
+            updateUI();
+            generateResultsScreen();
+            
+            // Automatically generate and download the PDF after a brief delay for chart rendering
+            setTimeout(() => {
+                generatePDF();
+            }, 800);
+        }
+
+        function generateResultsScreen() {
+            const totalCorrect = scores[2].correct + scores[3].correct + scores[4].correct;
+            const totalPossible = 90; // 15 qs * 2 blanks * 3 sections
+            const percentage = Math.round((totalCorrect / totalPossible) * 100);
+
+            // Display Score
+            const displayScore = document.getElementById('total-score-display');
+            displayScore.innerText = `${percentage}%`;
+            
+            if(percentage >= 80) displayScore.className = "text-6xl font-bold text-accent";
+            else if(percentage >= 60) displayScore.className = "text-6xl font-bold text-yellow-400";
+            else displayScore.className = "text-6xl font-bold text-danger";
+
+            // Feedback logic
+            const feedbackEl = document.getElementById('results-feedback');
+            if (percentage >= 80) {
+                feedbackEl.innerText = "Excellent work! You have a strong grasp of Conditional Sentences.";
+            } else if (percentage >= 60) {
+                feedbackEl.innerText = "Good job! You understand the basics, but reviewing the theory might help clear up a few mistakes.";
+            } else {
+                feedbackEl.innerText = "Keep practicing! We recommend reviewing the video and theory section before your next attempt.";
+            }
+
+            // Draw Chart for Screen
+            drawChart('resultsChart', scores[2].correct, scores[3].correct, scores[4].correct);
+        }
+
+        function drawChart(canvasId, s2, s3, s4) {
+            const canvas = document.getElementById(canvasId);
+            
+            // Destroy existing chart if it exists on this canvas
+            const existingChart = Chart.getChart(canvas);
+            if (existingChart) {
+                existingChart.destroy();
+            }
+
+            const ctx = canvas.getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['First Conditional', 'Second Conditional', 'Third Conditional'],
+                    datasets: [{
+                        label: 'Correct Blanks (out of 30)',
+                        data: [s2, s3, s4],
+                        backgroundColor: ['#38BDF8', '#818CF8', '#10B981'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    animation: false,
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true, max: 30 }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        // PDF Generation Logic
+        function generatePDF() {
+            if (typeof html2pdf === 'undefined') {
+                alert("PDF generation tool is loading. Please wait a moment and try again.");
+                return;
+            }
+
+            const btn = document.querySelector('button[onclick="generatePDF()"]');
+            const originalText = btn.innerText;
+            btn.innerText = "Generating PDF... Please wait.";
+            btn.disabled = true;
+
+            const name = document.getElementById('student-name').value || "Student";
+            const date = document.getElementById('student-date').value || new Date().toLocaleDateString();
+            
+            // Populate PDF hidden div
+            document.getElementById('pdf-name').innerText = name;
+            document.getElementById('pdf-date').innerText = date;
+            
+            const totalCorrect = scores[2].correct + scores[3].correct + scores[4].correct;
+            const percentage = Math.round((totalCorrect / 90) * 100);
+            document.getElementById('pdf-total-score').innerText = `${percentage}% (${totalCorrect}/90)`;
+
+            document.getElementById('pdf-reflection').innerText = document.getElementById('reflection-text').value || "No reflection provided.";
+
+            // Build Answers Breakdown
+            let breakdownHtml = '';
+            [2, 3, 4].forEach(act => {
+                let titles = {2: 'First Conditional', 3: 'Second Conditional', 4: 'Third Conditional'};
+                breakdownHtml += `<h4 style="color: #0284C7; border-bottom: 1px solid #E2E8F0; margin-top: 20px; padding-bottom: 5px;">${titles[act]} (Score: ${scores[act].correct}/30)</h4>`;
+                breakdownHtml += `<div style="font-size: 12px; margin-top: 10px; padding-left: 10px;">`;
+                
+                const originalQuestions = activitiesData[act];
+                const inputs = document.querySelectorAll(`.act-${act}-input`);
+                let inputIndex = 0;
+
+                originalQuestions.forEach((q) => {
+                    let textParts = q.split(/\{([^}]+)\}/g);
+                    let sentenceHtml = `<p style="margin: 4px 0;">`;
+                    
+                    textParts.forEach((part, i) => {
+                        if (i % 2 === 0) {
+                            sentenceHtml += part;
+                        } else {
+                            let el = inputs[inputIndex];
+                            let userVal = el.value || "___";
+                            let isCorrect = el.classList.contains('correct');
+                            let color = isCorrect ? '#10B981' : '#EF4444';
+                            let correctAnswersText = isCorrect ? '' : ` <span style="color: #64748B; font-size: 10px;">(Answer: ${part.split('|')[0]})</span>`;
+                            
+                            sentenceHtml += `<strong style="color: ${color}; text-decoration: underline;">${userVal}</strong>${correctAnswersText}`;
+                            inputIndex++;
+                        }
+                    });
+                    sentenceHtml += `</p>`;
+                    breakdownHtml += sentenceHtml;
+                });
+                breakdownHtml += `</div>`;
+            });
+            
+            document.getElementById('pdf-answers-breakdown').innerHTML = breakdownHtml;
+
+            // Fix the Canvas dimension issue by giving it a physical space
+            const container = document.getElementById('pdf-container');
+            const element = document.getElementById('pdf-content');
+            
+            // 1. Show container so it gets physical dimensions (rendered off-screen)
+            container.style.display = 'block';
+            
+            // 2. Re-draw chart for PDF AFTER the container is visible to avoid 0 width/height errors
+            drawChart('pdfChart', scores[2].correct, scores[3].correct, scores[4].correct);
+
+            // 3. Wait for chart to finish rendering, then capture
+            setTimeout(() => {
+                const opt = {
+                    margin:       10,
+                    filename:     `English_Conditional_Results_${name.replace(/\s+/g, '_')}.pdf`,
+                    image:        { type: 'jpeg', quality: 0.98 },
+                    html2canvas:  { scale: 2, useCORS: true, scrollY: 0 },
+                    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                };
+
+                html2pdf().set(opt).from(element).save().then(() => {
+                    // Hide again after generation
+                    container.style.display = 'none';
+                    btn.innerText = originalText;
+                    btn.disabled = false;
+                }).catch(err => {
+                    console.error("PDF Generation Error: ", err);
+                    alert("There was an issue generating the PDF. Please try again.");
+                    container.style.display = 'none';
+                    btn.innerText = originalText;
+                    btn.disabled = false;
+                });
+            }, 600); // Wait 600ms to ensure chart is fully painted before snaphot
+        }
+    </script>
+</body>
+</html>
